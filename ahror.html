@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="uz" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO SPORT UZ — Zamonaviy Sport Do'koni</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Barlow Condensed for high-energy sports feel -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Barlow Condensed', 'sans-serif'],
+                    },
+                    colors: {
+                        bgDark: '#0f1115',
+                        cardDark: '#161920',
+                        neon: '#b4ff00',
+                        neonHover: '#9ee000',
+                        orangeAccent: '#ff5e00',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f1115;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1115;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #272b36;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #b4ff00;
+        }
+        /* Subtle Grid Background Pattern for Hero */
+        .hero-grid {
+            background-image: 
+                linear-gradient(to right, rgba(180, 255, 0, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(180, 255, 0, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        /* Glassmorphism */
+        .glass {
+            background: rgba(22, 25, 32, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+        /* Hide scrollbar on horizontal category strip */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Neon glow effect */
+        .neon-glow {
+            box-shadow: 0 0 25px rgba(180, 255, 0, 0.2);
+        }
+        .neon-text-glow {
+            text-shadow: 0 0 20px rgba(180, 255, 0, 0.35);
+        }
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        .drawer-enter {
+            animation: slideInRight 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .modal-enter {
+            animation: popIn 0.22s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-neon selection:text-black">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-neon text-black text-xs sm:text-sm font-bold py-2 px-4 text-center tracking-wide">
+        <i class="fa-solid fa-bolt mr-1"></i> AKSIYA: 500 000 so'm dan yuqori buyurtmalarga O'zbekiston bo'ylab BEPUL yetkazib berish!
+    </div>
+
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 glass border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3 sm:gap-6">
+            <!-- Logo -->
+            <a href="#" onclick="resetFilters()" class="flex items-center gap-2 shrink-0 group">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-neon flex items-center justify-center text-black font-black text-lg sm:text-xl shadow-lg group-hover:scale-105 transition">
+                    <i class="fa-solid fa-dumbbell -rotate-45"></i>
+                </div>
+                <div class="leading-none">
+                    <span class="font-display text-2xl sm:text-3xl font-extrabold italic tracking-tight text-white">PRO<span class="text-neon">SPORT</span></span>
+                    <span class="block text-[10px] font-bold tracking-[0.22em] text-gray-400">O'ZBEKISTON</span>
+                </div>
+            </a>
+
+            <!-- Desktop Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-xl relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="searchInputDesktop" oninput="handleSearch(this.value)" placeholder="100 ta mahsulot ichidan qidiring (masalan: gantel, boks, krossovka)..." 
+                    class="w-full bg-white/5 border border-white/10 rounded-xl py-2.5 pl-11 pr-10 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-neon focus:ring-1 focus:ring-neon transition">
+                <button id="clearSearchDesktop" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Header Right Actions -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="tel:+998943664000" class="hidden lg:flex items-center gap-2 text-sm text-gray-300 hover:text-neon transition px-3 py-2 rounded-xl hover:bg-white/5">
+                    <i class="fa-solid fa-phone text-neon"></i>
+                    <span class="font-semibold">+998 94 366 40 00</span>
+                </a>
+                
+                <button onclick="openCart()" class="relative flex items-center gap-2 bg-white/5 hover:bg-neon hover:text-black text-white border border-white/10 hover:border-neon px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl font-semibold text-sm transition duration-200 group">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="hidden sm:inline">Savatcha</span>
+                    <span id="cartBadge" class="bg-neon text-black group-hover:bg-black group-hover:text-neon text-xs font-extrabold px-2 py-0.5 rounded-full min-w-[22px] text-center transition">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar -->
+        <div class="md:hidden px-4 pb-3">
+            <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+                <input type="text" id="searchInputMobile" oninput="handleSearch(this.value)" placeholder="Qidirish (gantel, to'p, protein...)" 
+                    class="w-full bg-white/5 border border-white/10 rounded-xl py-2 pl-10 pr-9 text-sm text-white placeholder-gray-400 focus:outline-none focus:border-neon transition">
+                <button id="clearSearchMobile" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative hero-grid overflow-hidden border-b border-white/5">
+        <!-- Decorative Ambient Blurs -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-neon/15 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-orangeAccent/10 rounded-full blur-[90px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white/5 border border-white/10 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold text-neon mb-5">
+                        <span class="w-2 h-2 rounded-full bg-neon animate-pulse"></span>
+                        100 TA ENG SARA SPORT MAHSULOTLARI
+                    </div>
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold italic uppercase leading-[0.95] tracking-tight text-white mb-5">
+                        O'z kuchingni <br>
+                        <span class="text-neon neon-text-glow">kashf et!</span>
+                    </h1>
+                    <p class="text-gray-400 text-base sm:text-lg max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Uyda va zalda shug'ullanish uchun professional gantellar, boks anjomlari, sport kiyimlari va ozuqalar. Sifat kafolati va hamyonbop narxlar!
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 sm:gap-4">
+                        <a href="#catalog" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-neon hover:bg-neonHover text-black font-extrabold px-7 py-3.5 rounded-xl text-base neon-glow transition transform hover:-translate-y-0.5">
+                            <span>Katalogni ko'rish</span>
+                            <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <button onclick="openProductModal(1)" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/5 hover:bg-white/10 text-white border border-white/15 font-bold px-7 py-3.5 rounded-xl text-base transition">
+                            <i class="fa-solid fa-fire text-orangeAccent"></i>
+                            <span>Xit: Gantel — 90 000 so'm</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Featured Hero Product Card -->
+                <div class="lg:col-span-5">
+                    <div onclick="openProductModal(1)" class="cursor-pointer glass rounded-3xl p-6 sm:p-8 border border-neon/30 relative overflow-hidden group hover:border-neon transition duration-300 neon-glow">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="bg-orangeAccent text-white text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">
+                                <i class="fa-solid fa-crown mr-1"></i> Xit savdo
+                            </span>
+                            <span class="text-neon text-sm font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-star"></i> 5.0
+                            </span>
+                        </div>
+                        <div class="h-44 sm:h-52 rounded-2xl bg-gradient-to-br from-[#1f2430] to-[#111318] border border-white/5 flex items-center justify-center relative mb-5 overflow-hidden">
+                            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(180,255,0,0.18),transparent_65%)]"></div>
+                            <i class="fa-solid fa-dumbbell text-7xl sm:text-8xl text-neon transform -rotate-12 group-hover:scale-110 group-hover:rotate-0 transition duration-300"></i>
+                        </div>
+                        <div class="flex items-end justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-gray-400 uppercase tracking-wider font-semibold mb-1">Kuch mashqlari</p>
+                                <h3 class="text-xl sm:text-2xl font-bold text-white">Gantel (10 kg) — Rezina qoplamali</h3>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <span class="block text-xs text-gray-400 line-through">120 000 so'm</span>
+                                <span class="text-xl sm:text-2xl font-extrabold text-neon">90 000 so'm</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Strip -->
+    <section class="border-b border-white/5 bg-[#12141a]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div class="w-11 h-11 rounded-xl bg-neon/10 text-neon flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Tezkor yetkazib berish</h4>
+                        <p class="text-xs text-gray-400">O'zbekiston bo'ylab 1-2 kunda</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div class="w-11 h-11 rounded-xl bg-neon/10 text-neon flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">100% Original sifat</h4>
+                        <p class="text-xs text-gray-400">Rasmiy kafolat bilan</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div class="w-11 h-11 rounded-xl bg-neon/10 text-neon flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-credit-card"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Qulay to'lov</h4>
+                        <p class="text-xs text-gray-400">Click, Payme, Uzum, Naqd</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+                    <div class="w-11 h-11 rounded-xl bg-neon/10 text-neon flex items-center justify-center shrink-0 text-lg">
+                        <i class="fa-solid fa-headset"></i>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">24/7 Qo'llab-quvvatlash</h4>
+                        <p class="text-xs text-gray-400">Bepul maslahat beramiz</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        
+        <!-- Catalog Header & Sorting -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+            <div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold italic uppercase text-white tracking-tight">
+                    Mahsulotlar <span class="text-neon">katalogi</span>
+                </h2>
+                <p id="productCountText" class="text-sm text-gray-400 mt-1">100 ta mahsulot topildi</p>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <label for="sortSelect" class="text-xs sm:text-sm text-gray-400 font-medium whitespace-nowrap">Saralash:</label>
+                <select id="sortSelect" onchange="handleSort(this.value)" 
+                    class="bg-[#161920] border border-white/10 text-white text-sm rounded-xl px-4 py-2.5 focus:outline-none focus:border-neon cursor-pointer">
+                    <option value="default">Ommabop</option>
+                    <option value="price_asc">Arzonroq</option>
+                    <option value="price_desc">Qimmatroq</option>
+                    <option value="rating">Yuqori reyting</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+            <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5">
+            <!-- Dynamically populated by JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20 glass rounded-3xl mt-4">
+            <i class="fa-solid fa-box-open text-5xl text-gray-600 mb-4"></i>
+            <h3 class="text-xl font-bold text-white mb-2">Mahsulot topilmadi</h3>
+            <p class="text-gray-400 text-sm mb-6">Qidiruv so'zingizni o'zgartiring yoki barcha kategoriyalarni ko'ring.</p>
+            <button onclick="resetFilters()" class="bg-neon hover:bg-neonHover text-black font-bold px-6 py-2.5 rounded-xl text-sm transition">
+                Barcha mahsulotlarni ko'rsatish
+            </button>
+        </div>
+
+        <!-- Load More / Pagination Controls -->
+        <div id="paginationArea" class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="loadMoreBtn" onclick="loadMore()" class="w-full sm:w-auto bg-white/5 hover:bg-neon hover:text-black border border-white/15 hover:border-neon text-white font-bold px-8 py-3.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                <span>Yana yuklash</span>
+                <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <button id="showAllBtn" onclick="showAllProducts()" class="w-full sm:w-auto bg-transparent hover:bg-white/5 border border-white/10 text-gray-300 hover:text-white font-semibold px-6 py-3.5 rounded-xl text-sm transition">
+                Hammasini ko'rish
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-[#0a0b0e] border-t border-white/10 mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-neon flex items-center justify-center text-black font-black text-lg">
+                            <i class="fa-solid fa-dumbbell -rotate-45"></i>
+                        </div>
+                        <span class="font-display text-2xl font-extrabold italic text-white">PRO<span class="text-neon">SPORT</span> UZ</span>
+                    </div>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4">
+                        O'zbekistondagi ishonchli sport anjomlari, kiyimlari va ozuqalari internet-do'koni. Sog'lom turmush tarzi sari birga qadam tashlaymiz!
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-neon hover:text-black flex items-center justify-center transition"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-neon hover:text-black flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-9 h-9 rounded-lg bg-white/5 hover:bg-neon hover:text-black flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Kategoriyalar</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><button onclick="selectCategory('Kuch mashqlari')" class="hover:text-neon transition">Kuch mashqlari</button></li>
+                        <li><button onclick="selectCategory('Kardio va Fitnes')" class="hover:text-neon transition">Kardio va Fitnes</button></li>
+                        <li><button onclick="selectCategory('Yakkakurash va Boks')" class="hover:text-neon transition">Yakkakurash va Boks</button></li>
+                        <li><button onclick="selectCategory('Jamoaviy sport')" class="hover:text-neon transition">Jamoaviy sport</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Yetkazib berish</h4>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Toshkent shahri bo'ylab 3-6 soatda. Samarqand, Buxoro, Xorazm, Farg'ona, Andijon, Namangan va boshqa barcha viloyatlarga 1-2 kunda yetkazib beramiz.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-white font-bold mb-4">Aloqa</h4>
+                    <ul class="space-y-2.5 text-sm text-gray-400">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-phone text-neon"></i> <a href="tel:+998943664000" class="hover:text-neon transition">+998 94 366 40 00</a></li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-clock text-neon"></i> Har kuni: 09:00 — 22:00</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-neon"></i> Toshkent sh., Chilonzor tumani</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/5 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+                <p>© 2026 PRO SPORT UZ. Barcha huquqlar himoyalangan.</p>
+                <div class="flex items-center gap-3 font-bold text-gray-400">
+                    <span class="px-2.5 py-1 bg-white/5 rounded">CLICK</span>
+                    <span class="px-2.5 py-1 bg-white/5 rounded">PAYME</span>
+                    <span class="px-2.5 py-1 bg-white/5 rounded">UZUM</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Detail Modal -->
+    <div id="productModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#161920] border border-white/10 rounded-3xl max-w-2xl w-full overflow-hidden modal-enter relative shadow-2xl">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-neon hover:text-black text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="productModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart Slide-Over Drawer -->
+    <div id="cartDrawerOverlay" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm" onclick="closeCart()"></div>
+    <aside id="cartDrawer" class="hidden fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#12141a] border-l border-white/10 flex flex-col shadow-2xl">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-cart-shopping text-neon text-lg"></i>
+                <h3 class="text-lg font-bold text-white">Savatcha</h3>
+                <span id="drawerItemCount" class="bg-white/10 text-xs font-bold px-2 py-0.5 rounded-full text-gray-300">0 ta</span>
+            </div>
+            <button onclick="closeCart()" class="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <!-- Free Delivery Progress -->
+        <div class="px-5 py-3 bg-[#161920] border-b border-white/5">
+            <p id="freeDeliveryText" class="text-xs text-gray-300 mb-1.5 font-medium"></p>
+            <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="freeDeliveryBar" class="h-full bg-neon transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Cart Items & Checkout View -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Dynamically populated -->
+        </div>
+
+        <!-- Checkout Form View (Hidden initially) -->
+        <form id="checkoutForm" onsubmit="submitOrder(event)" class="hidden flex-1 overflow-y-auto p-5 space-y-4">
+            <div class="flex items-center gap-2 mb-2">
+                <button type="button" onclick="toggleCheckoutView(false)" class="text-sm text-neon hover:underline flex items-center gap-1">
+                    <i class="fa-solid fa-arrow-left"></i> Savatchaga qaytish
+                </button>
+            </div>
+            <h4 class="text-lg font-bold text-white">Buyurtmani rasmiylashtirish</h4>
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Ism va familiyangiz *</label>
+                <input type="text" required id="custName" placeholder="Masalan: Jasur Karimov" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Telefon raqamingiz *</label>
+                <input type="tel" required id="custPhone" placeholder="+998 94 366 40 00" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-1.5">Yetkazib berish manzili *</label>
+                <textarea required id="custAddress" rows="2" placeholder="Shahar/tuman, ko'cha, uy raqami" class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon"></textarea>
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-400 mb-2">To'lov turi *</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-neon">
+                        <input type="radio" name="paymentType" value="Naqd pul" checked class="accent-[#b4ff00]">
+                        <span class="text-sm font-medium text-white">Naqd pul</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-neon">
+                        <input type="radio" name="paymentType" value="Click" class="accent-[#b4ff00]">
+                        <span class="text-sm font-medium text-white">Click</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-neon">
+                        <input type="radio" name="paymentType" value="Payme" class="accent-[#b4ff00]">
+                        <span class="text-sm font-medium text-white">Payme</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-3 rounded-xl bg-white/5 border border-white/10 cursor-pointer hover:border-neon">
+                        <input type="radio" name="paymentType" value="Uzum" class="accent-[#b4ff00]">
+                        <span class="text-sm font-medium text-white">Uzum</span>
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="w-full bg-neon hover:bg-neonHover text-black font-extrabold py-3.5 rounded-xl text-sm neon-glow transition mt-2">
+                Buyurtmani tasdiqlash
+            </button>
+        </form>
+
+        <!-- Drawer Footer -->
+        <div id="cartFooter" class="p-5 border-t border-white/10 bg-[#161920]">
+            <div class="flex items-center justify-between text-sm text-gray-400 mb-1.5">
+                <span>Mahsulotlar:</span>
+                <span id="cartSubtotal" class="text-white font-semibold">0 so'm</span>
+            </div>
+            <div class="flex items-center justify-between text-sm text-gray-400 mb-3">
+                <span>Yetkazib berish:</span>
+                <span id="cartDelivery" class="text-neon font-semibold">30 000 so'm</span>
+            </div>
+            <div class="flex items-center justify-between text-lg font-extrabold text-white mb-4 pt-2 border-t border-white/10">
+                <span>Jami:</span>
+                <span id="cartTotal" class="text-neon">0 so'm</span>
+            </div>
+            <button id="proceedCheckoutBtn" onclick="toggleCheckoutView(true)" class="w-full bg-neon hover:bg-neonHover disabled:opacity-40 disabled:cursor-not-allowed text-black font-extrabold py-3.5 rounded-xl text-sm transition flex items-center justify-center gap-2">
+                <span>Rasmiylashtirish</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Order Confirmation Modal -->
+    <div id="orderSuccessModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#161920] border border-neon/40 rounded-3xl max-w-md w-full p-8 text-center modal-enter neon-glow">
+            <div class="w-16 h-16 rounded-full bg-neon/20 text-neon flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-white mb-2">Buyurtma qabul qilindi!</h3>
+            <p id="orderSuccessText" class="text-gray-400 text-sm mb-6 leading-relaxed"></p>
+            <button onclick="closeSuccessModal()" class="w-full bg-neon hover:bg-neonHover text-black font-bold py-3 rounded-xl text-sm transition">
+                Xaridni davom ettirish
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] hidden bg-[#1c2029] border border-neon/50 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-sm font-semibold">
+        <i class="fa-solid fa-circle-check text-neon"></i>
+        <span id="toastMessage">Savatchaga qo'shildi</span>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. EXACTLY 100 REALISTIC UZBEK SPORTS PRODUCTS
+        // ============================================================
+        const CATEGORIES = [
+            "Barchasi",
+            "Kuch mashqlari",
+            "Kardio va Fitnes",
+            "Yakkakurash va Boks",
+            "Jamoaviy sport",
+            "Sport kiyimlari",
+            "Ozuqa va Aksessuarlar"
+        ];
+
+        const CATEGORY_STYLE = {
+            "Kuch mashqlari": { icon: "fa-dumbbell", gradient: "from-[#1e2530] to-[#111419]", accent: "#b4ff00" },
+            "Kardio va Fitnes": { icon: "fa-heart-pulse", gradient: "from-[#1c2824] to-[#111614]", accent: "#00f0b5" },
+            "Yakkakurash va Boks": { icon: "fa-hand-fist", gradient: "from-[#2b1d1c] to-[#151111]", accent: "#ff5e00" },
+            "Jamoaviy sport": { icon: "fa-futbol", gradient: "from-[#1b2232] to-[#10131b]", accent: "#38bdf8" },
+            "Sport kiyimlari": { icon: "fa-shirt", gradient: "from-[#251d30] to-[#131018]", accent: "#c084fc" },
+            "Ozuqa va Aksessuarlar": { icon: "fa-bottle-water", gradient: "from-[#292418] to-[#15130d]", accent: "#facc15" }
+        };
+
+        // Raw list of EXACTLY 100 unique products across 6 categories
+        const rawProducts = [
+            // --- 1. KUCH MASHQLARI (20 ta) ---
+            { name: "Gantel (10 kg) — Rezina qoplamali", cat: "Kuch mashqlari", price: 90000, oldPrice: 120000, badge: "Xit", rating: 5.0, icon: "fa-dumbbell", desc: "Uy va sport zal uchun qulay, polni tirnamaydigan yuqori sifatli rezina qoplamali 10 kg gantel." },
+            { name: "Gantel (5 kg) — Olti burchakli", cat: "Kuch mashqlari", price: 55000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-dumbbell", desc: "Qo'ldan sirpanib ketmaydigan xrom tutqichli ixcham gantel." },
+            { name: "Gantel (7.5 kg) — Juftlik", cat: "Kuch mashqlari", price: 145000, oldPrice: 165000, badge: "-12%", rating: 4.9, icon: "fa-dumbbell", desc: "Ikkita 7.5 kg ganteldan iborat to'plam, qo'l va yelka mashqlari uchun ideal." },
+            { name: "Gantel (15 kg) — Yig'ma", cat: "Kuch mashqlari", price: 185000, oldPrice: null, badge: "Yangi", rating: 4.9, icon: "fa-dumbbell", desc: "Og'irligini o'zgartirish mumkin bo'lgan metall disklardan tashkil topgan gantel." },
+            { name: "Gantel (20 kg) — Professional", cat: "Kuch mashqlari", price: 240000, oldPrice: 280000, badge: "-14%", rating: 4.9, icon: "fa-dumbbell", desc: "Kuchli mashg'ulotlar uchun mustahkam po'lat o'qli 20 kg gantel." },
+            { name: "Gantel to'plami (2x10 kg) — Keys bilan", cat: "Kuch mashqlari", price: 210000, oldPrice: null, badge: "Xit", rating: 5.0, icon: "fa-dumbbell", desc: "Qulay tashish va saqlash uchun maxsus keysdagi 20 kg yig'ma gantellar." },
+            { name: "Shtanga grifi (180 sm) — To'g'ri", cat: "Kuch mashqlari", price: 290000, oldPrice: 340000, badge: "-15%", rating: 4.8, icon: "fa-minus", desc: "150 kg gacha yuk ko'taradigan professional xromlangan po'lat grif." },
+            { name: "EZ-grif (Egri shtanga, 120 sm)", cat: "Kuch mashqlari", price: 230000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-dumbbell", desc: "Bitseps va tritseps mashqlarida bilakka tushadigan yukni kamaytiradi." },
+            { name: "Girya (16 kg) — Cho'yan", cat: "Kuch mashqlari", price: 220000, oldPrice: 260000, badge: "Xit", rating: 4.9, icon: "fa-weight-hanging", desc: "Klassik cho'yandan quyilgan, keng tutqichli 16 kg girya." },
+            { name: "Girya (24 kg) — Sport", cat: "Kuch mashqlari", price: 320000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-weight-hanging", desc: "Crossfit va kuch mashqlari uchun mo'ljallangan muvozanatli girya." },
+            { name: "Girya (8 kg) — Vinil qoplamali", cat: "Kuch mashqlari", price: 115000, oldPrice: null, badge: "Yangi", rating: 4.6, icon: "fa-weight-hanging", desc: "Boshlovchilar va ayollar uchun qulay, shovqinsiz girya." },
+            { name: "Shtanga diski (5 kg) — Rezinalangan", cat: "Kuch mashqlari", price: 75000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-compact-disc", desc: "Diametri 26 mm va 50 mm griflar uchun mos rezina qoplamali disk." },
+            { name: "Shtanga diski (10 kg) — Bambuk", cat: "Kuch mashqlari", price: 145000, oldPrice: 170000, badge: "-15%", rating: 4.9, icon: "fa-compact-disc", desc: "Tutqich teshiklari bor, alohida mashq qilish uchun ham qulay disk." },
+            { name: "Shtanga diski (20 kg) — Olimpiya", cat: "Kuch mashqlari", price: 280000, oldPrice: null, badge: null, rating: 5.0, icon: "fa-compact-disc", desc: "Zarbga chidamli professional sport zali diski." },
+            { name: "Devoriy turnik 3-da-1 (Brusya + Press)", cat: "Kuch mashqlari", price: 360000, oldPrice: 420000, badge: "Xit", rating: 4.9, icon: "fa-person-running", desc: "Turnik, brusya va press uchun yig'iladigan mustahkam metall konstruksiya." },
+            { name: "Eshik orasi turnik (62-100 sm)", cat: "Kuch mashqlari", price: 110000, oldPrice: null, badge: null, rating: 4.5, icon: "fa-grip-lines", desc: "Devor teshmasdan eshik oralig'iga o'rnatiladigan yumshoq tutqichli turnik." },
+            { name: "Polga qo'yiladigan brusya (Push-up bar)", cat: "Kuch mashqlari", price: 85000, oldPrice: 105000, badge: "-19%", rating: 4.7, icon: "fa-bars", desc: "Otjimaniya mashqlarini chuqurroq va samaraliroq bajarish uchun tayanch." },
+            { name: "Ko'krak ekspanderi — 5 prujinali", cat: "Kuch mashqlari", price: 95000, oldPrice: null, badge: null, rating: 4.6, icon: "fa-sliders", desc: "Prujinalar sonini o'zgartirib qarshilikni sozlash mumkin." },
+            { name: "Kist trenajyori (Sozlanuvchi 10-60 kg)", cat: "Kuch mashqlari", price: 45000, oldPrice: 60000, badge: "Xit", rating: 4.8, icon: "fa-hand-fist", desc: "Barmoq va bilak kuchini oshirish uchun hisoblagichli ekspander." },
+            { name: "Mashg'ulot skameykasi (Yig'iladigan)", cat: "Kuch mashqlari", price: 690000, oldPrice: 790000, badge: "-13%", rating: 4.9, icon: "fa-couch", desc: "Orqa burchagi sozlanadigan, 250 kg yuk ko'taradigan sifatli skameyka." },
+
+            // --- 2. KARDIO VA FITNES (18 ta) ---
+            { name: "Skakalka (Tezkor, podshipnikli)", cat: "Kardio va Fitnes", price: 35000, oldPrice: 45000, badge: "Xit", rating: 4.9, icon: "fa-infinity", desc: "Crossfit va boks uchun aylanishi yengil, uzunligi sozlanadigan po'lat trosli skakalka." },
+            { name: "Skakalka (Hisoblagichli, elektron)", cat: "Kardio va Fitnes", price: 65000, oldPrice: null, badge: "Yangi", rating: 4.7, icon: "fa-stopwatch", desc: "Sakrashlar soni va sarflangan kaloriyani ekranida ko'rsatadi." },
+            { name: "Fitbol to'pi (65 sm) — Nasosi bilan", cat: "Kardio va Fitnes", price: 95000, oldPrice: 120000, badge: "-21%", rating: 4.8, icon: "fa-circle", desc: "Yorilishga chidamli (Anti-burst) gimnastika to'pi, uy fitnesi uchun." },
+            { name: "Fitbol to'pi (75 sm) — Massajli", cat: "Kardio va Fitnes", price: 115000, oldPrice: null, badge: null, rating: 4.6, icon: "fa-circle-dot", desc: "Qon aylanishini yaxshilovchi maxsus bo'rtmachali fitbol." },
+            { name: "Yoga gilamchasi (183x61 sm, 6 mm)", cat: "Kardio va Fitnes", price: 125000, oldPrice: 150000, badge: "Xit", rating: 4.9, icon: "fa-rug", desc: "TPE materialdan tayyorlangan, sirpanmaydigan va hid chiqarmaydigan gilamcha." },
+            { name: "Fitnes gilamchasi (10 mm) — Qalin", cat: "Kardio va Fitnes", price: 155000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-rug", desc: "Tizza va tirsaklarni himoya qiluvchi yumshoq NBR gilamcha." },
+            { name: "Press roligi (Qo'sh g'ildirakli)", cat: "Kardio va Fitnes", price: 75000, oldPrice: 95000, badge: "-21%", rating: 4.8, icon: "fa-dharmachakra", desc: "Qorin pressi va bel mushaklarini mustahkamlash uchun qulay rolik." },
+            { name: "Massaj roligi (MFR Foam Roller)", cat: "Kardio va Fitnes", price: 110000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-scroll", desc: "Mashg'ulotdan keyin mushaklardagi charchoq va og'riqni oladi." },
+            { name: "Rezina jgutlar to'plami (5 dona)", cat: "Kardio va Fitnes", price: 85000, oldPrice: 110000, badge: "Xit", rating: 4.9, icon: "fa-ribbon", desc: "Turli qattiqlikdagi 5 ta lateks lenta, oyoq va dumba mashqlari uchun." },
+            { name: "Fitnes espander to'plami (11 buyum)", cat: "Kardio va Fitnes", price: 165000, oldPrice: 195000, badge: "-15%", rating: 4.8, icon: "fa-bezier-curve", desc: "Tutqichlar, eshik qisqichi va 5 ta rezina trubkadan iborat to'plam." },
+            { name: "Step-platforma (3 bosqichli)", cat: "Kardio va Fitnes", price: 240000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-stairs", desc: "Balandligini 10, 15 va 20 sm ga sozlash mumkin bo'lgan step-platforma." },
+            { name: "Hula-hup (Massajli, magnitli)", cat: "Kardio va Fitnes", price: 135000, oldPrice: 160000, badge: "-16%", rating: 4.6, icon: "fa-ring", desc: "Bel sohasidagi ortiqcha vaznni yo'qotish uchun yig'iladigan chambarak." },
+            { name: "Muvozanat diski (Aylanuvchi)", cat: "Kardio va Fitnes", price: 60000, oldPrice: null, badge: null, rating: 4.4, icon: "fa-compact-disc", desc: "Taliya va bel mushaklarini chiniqtirish uchun ixcham disk." },
+            { name: "Oyoq-qo'l og'irliklari (2x1 kg)", cat: "Kardio va Fitnes", price: 80000, oldPrice: null, badge: "Yangi", rating: 4.7, icon: "fa-weight-scale", desc: "Yugurish va kardio samaradorligini oshiruvchi yopishqoq manjetlar." },
+            { name: "Oyoq-qo'l og'irliklari (2x2 kg)", cat: "Kardio va Fitnes", price: 110000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-weight-scale", desc: "Nafas oluvchi matodan tikilgan, qulay mahkamlanadi." },
+            { name: "TRX osma tasmalari (Full Set)", cat: "Kardio va Fitnes", price: 295000, oldPrice: 350000, badge: "-16%", rating: 4.9, icon: "fa-link", desc: "O'z vazningiz bilan barcha mushaklarni ishlatish uchun universal trenajyor." },
+            { name: "Gimnastika halqalari (Yog'och)", cat: "Kardio va Fitnes", price: 195000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-circle-notch", desc: "Tabiiy qayin yog'ochidan yasalgan mustahkam halqalar." },
+            { name: "Yugurish yo'lakchasi (Mexanik, uy uchun)", cat: "Kardio va Fitnes", price: 2850000, oldPrice: 3200000, badge: "-11%", rating: 4.9, icon: "fa-person-running", desc: "Yig'iladigan, joy olmaydigan, yurish va yugurish uchun qulay yo'lakcha." },
+
+            // --- 3. YAKKAKURASH VA BOKS (16 ta) ---
+            { name: "Boks qo'lqoplari (10 oz) — Qora/Neon", cat: "Yakkakurash va Boks", price: 240000, oldPrice: 290000, badge: "Xit", rating: 4.9, icon: "fa-hand-fist", desc: "Yuqori sifatli PU charmdan, bilakni mahkam ushlab turuvchi qo'lqop." },
+            { name: "Boks qo'lqoplari (12 oz) — Professional", cat: "Yakkakurash va Boks", price: 320000, oldPrice: null, badge: null, rating: 5.0, icon: "fa-hand-fist", desc: "Sparring va qop urish uchun ko'p qavatli ko'pikli himoya." },
+            { name: "Boks qo'lqoplari (14 oz) — Sparring", cat: "Yakkakurash va Boks", price: 350000, oldPrice: null, badge: "Yangi", rating: 4.9, icon: "fa-hand-fist", desc: "Og'ir vaznli sportchilar va xavfsiz sparring mashg'ulotlari uchun." },
+            { name: "MMA qo'lqoplari (Barmog'i ochiq)", cat: "Yakkakurash va Boks", price: 195000, oldPrice: 230000, badge: "-15%", rating: 4.8, icon: "fa-hand", desc: "Ushlash va zarba berish texnikasini bir vaqtda mashq qilish uchun." },
+            { name: "Boks qopi (120 sm, 35 kg) — Zanjirli", cat: "Yakkakurash va Boks", price: 480000, oldPrice: 560000, badge: "Xit", rating: 4.9, icon: "fa-box", desc: "Mustahkam tent matosidan tikilgan, osish zanjiri ichida." },
+            { name: "Boks qopi (80 sm, 20 kg) — O'smirlar", cat: "Yakkakurash va Boks", price: 310000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-box", desc: "Uy sharoitida va yosh sportchilar uchun qulay o'lcham." },
+            { name: "Boks bint (3.5 m) — Paxta/Elastik", cat: "Yakkakurash va Boks", price: 35000, oldPrice: null, badge: "Xit", rating: 4.9, icon: "fa-bandage", desc: "Qo'l suyaklari va bo'g'imlarini zarbadan himoya qiladi." },
+            { name: "Boks bint (5 m) — Professional", cat: "Yakkakurash va Boks", price: 45000, oldPrice: 55000, badge: "-18%", rating: 4.8, icon: "fa-bandage", desc: "Nafas oluvchi, cho'ziluvchan uzun sport binti." },
+            { name: "Kapa (Tish himoyasi) — Quti bilan", cat: "Yakkakurash va Boks", price: 30000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-shield", desc: "Issiq suvda tish shakliga moslashuvchi silikon kapa." },
+            { name: "Boks shlemi — Jag' himoyali", cat: "Yakkakurash va Boks", price: 280000, oldPrice: 330000, badge: "-15%", rating: 4.8, icon: "fa-helmet-safety", desc: "To'liq ko'rish burchagini saqlagan holda boshni ishonchli himoyalaydi." },
+            { name: "Boks lapalari (Juftlik, egri)", cat: "Yakkakurash va Boks", price: 220000, oldPrice: null, badge: null, rating: 4.9, icon: "fa-bullseye", desc: "Murabbiy bilan aniqlik va tezlik mashqlarini bajarish uchun." },
+            { name: "Oyoq himoyasi (Golen/Shin guard)", cat: "Yakkakurash va Boks", price: 260000, oldPrice: 300000, badge: "-13%", rating: 4.8, icon: "fa-shield-halved", desc: "Muay Thai, Kikboksing va MMA uchun yumshoq oyoq qalqoni." },
+            { name: "Kimono (Dzyudo, oq, 100% paxta)", cat: "Yakkakurash va Boks", price: 340000, oldPrice: null, badge: "Yangi", rating: 4.9, icon: "fa-user-ninja", desc: "Zich to'qilgan chidamli mato, kamar to'plamda beriladi." },
+            { name: "Kimono (Karate, oq, yengil)", cat: "Yakkakurash va Boks", price: 245000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-user-ninja", desc: "Havo o'tkazuvchan, harakatni cheklamaydigan sifatli kimono." },
+            { name: "Boks grushasi (Pnevmatik, tezlik)", cat: "Yakkakurash va Boks", price: 145000, oldPrice: 175000, badge: "-17%", rating: 4.6, icon: "fa-circle", desc: "Reaksiya va zarba tezligini oshirish uchun osma grusha." },
+            { name: "Chov himoyasi (Bandaj / Rakushka)", cat: "Yakkakurash va Boks", price: 65000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-shield", desc: "Yakkakurash musobaqalari va mashg'ulotlari uchun zarur himoya." },
+
+            // --- 4. JAMOAVIY SPORT (15 ta) ---
+            { name: "Futbol to'pi (5-o'lcham, Termo-yelim)", cat: "Jamoaviy sport", price: 185000, oldPrice: 220000, badge: "Xit", rating: 4.9, icon: "fa-futbol", desc: "Suv o'tkazmaydigan, ideal yumaloqlikdagi professional futbol to'pi." },
+            { name: "Futbol to'pi (4-o'lcham, Futzal)", cat: "Jamoaviy sport", price: 160000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-futbol", desc: "Zal va sun'iy maydon uchun kam sakraydigan futzal to'pi." },
+            { name: "Basketbol to'pi (7-o'lcham, Rezina)", cat: "Jamoaviy sport", price: 175000, oldPrice: 210000, badge: "-17%", rating: 4.8, icon: "fa-basketball", desc: "Asfalt va zal maydonlari uchun yeyilishga chidamli to'p." },
+            { name: "Voleybol to'pi (Yumshoq PU)", cat: "Jamoaviy sport", price: 165000, oldPrice: null, badge: "Xit", rating: 4.9, icon: "fa-volleyball", desc: "Qo'lga yumshoq tegadigan, yorqin rangli voleybol to'pi." },
+            { name: "Darvozabon qo'lqoplari (Latex)", cat: "Jamoaviy sport", price: 145000, oldPrice: 180000, badge: "-19%", rating: 4.7, icon: "fa-hands", desc: "To'pni yaxshi ushlab qoluvchi sirpanmaydigan kaft qoplamasi." },
+            { name: "Mashg'ulot konuslari (10 dona)", cat: "Jamoaviy sport", price: 65000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-triangle-exclamation", desc: "Tezlik va chaqqonlik mashqlari uchun yorqin rangli fishkalar." },
+            { name: "Koordinatsion narvon (6 metr)", cat: "Jamoaviy sport", price: 95000, oldPrice: 120000, badge: "-21%", rating: 4.9, icon: "fa-bars", desc: "Oyoq tezligini oshirish uchun sumkali mashg'ulot narvoni." },
+            { name: "Hakamlar hushtagi (Metall)", cat: "Jamoaviy sport", price: 25000, oldPrice: null, badge: null, rating: 4.6, icon: "fa-bullhorn", desc: "Baland va tiniq ovozli, bo'yinbog'i bilan metall hushtak." },
+            { name: "Futbol getralari (Uzun, qalin)", cat: "Jamoaviy sport", price: 45000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-socks", desc: "Terini quritadigan, shtitkini mahkam ushlab turuvchi getra." },
+            { name: "Futbol shtitkilari (Yengil plastik)", cat: "Jamoaviy sport", price: 55000, oldPrice: 70000, badge: "-21%", rating: 4.8, icon: "fa-shield", desc: "Oyoqning boldir qismini zarbalardan samarali himoyalaydi." },
+            { name: "To'p nasosi (Ignasi bilan, ixcham)", cat: "Jamoaviy sport", price: 35000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-pump-medical", desc: "Har qanday sport to'pini tez va oson damlash uchun nasos." },
+            { name: "Futbol darvozasi setkasi (Juftlik)", cat: "Jamoaviy sport", price: 390000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-border-all", desc: "Quyosh va yomg'irga chidamli neylon iplardan to'qilgan to'r." },
+            { name: "Basketbol halqasi (Setkasi bilan)", cat: "Jamoaviy sport", price: 155000, oldPrice: 190000, badge: "-18%", rating: 4.7, icon: "fa-basketball", desc: "Devorga o'rnatiladigan standart o'lchamdagi metall halqa." },
+            { name: "Stol tennisi raketkalari (2 ta + 3 to'p)", cat: "Jamoaviy sport", price: 135000, oldPrice: null, badge: "Xit", rating: 4.9, icon: "fa-table-tennis-paddle-ball", desc: "Do'stlar va oila bilan o'ynash uchun tayyor ping-pong to'plami." },
+            { name: "Badminton raketkalari (Juftlik, g'ilofda)", cat: "Jamoaviy sport", price: 120000, oldPrice: null, badge: null, rating: 4.6, icon: "fa-feather", desc: "Yengil alyuminiy karkas, 2 ta volan qo'shib beriladi." },
+
+            // --- 5. SPORT KIYIMLARI VA OYOQ KIYIMLAR (15 ta) ---
+            { name: "Rashgard (Yengil, uzun yengli)", cat: "Sport kiyimlari", price: 145000, oldPrice: 180000, badge: "Xit", rating: 4.9, icon: "fa-shirt", desc: "Kompression mato, terini quruq saqlaydi va mushaklarni issiq tutadi." },
+            { name: "Rashgard (Qisqa yengli, Qora)", cat: "Sport kiyimlari", price: 125000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-shirt", desc: "Fitnes va yakkakurash uchun qulay va cho'ziluvchan futbolka." },
+            { name: "Sport shortigi (Cho'ntakli, zamokli)", cat: "Sport kiyimlari", price: 95000, oldPrice: 120000, badge: "-21%", rating: 4.8, icon: "fa-vest", desc: "Tez quriydigan yengil mato, yugurish va zal uchun ideal." },
+            { name: "MMA shortigi (Yon kesimli)", cat: "Sport kiyimlari", price: 135000, oldPrice: null, badge: "Yangi", rating: 4.9, icon: "fa-vest", desc: "Yuqori zarbalar va oyoq harakatlariga umuman xalaqit bermaydi." },
+            { name: "Yugurish krossovkasi (Pro Run)", cat: "Sport kiyimlari", price: 390000, oldPrice: 460000, badge: "-15%", rating: 4.9, icon: "fa-shoe-prints", desc: "Amortizatsiyali yumshoq taglik va havo o'tkazuvchi to'r ustki qism." },
+            { name: "Zal krossovkasi (Flat Sole)", cat: "Sport kiyimlari", price: 340000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-shoe-prints", desc: "Shtanga va prisedaniye mashqlari uchun barqaror tekis taglik." },
+            { name: "Sport kostyumi (Ikki qismli, Qora)", cat: "Sport kiyimlari", price: 360000, oldPrice: 420000, badge: "Xit", rating: 4.9, icon: "fa-shirt", desc: "Kundalik kiyish va ochiq havoda mashq qilish uchun zamonaviy to'plam." },
+            { name: "Tayts / Leggins (Erkaklar uchun)", cat: "Sport kiyimlari", price: 115000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-person-running", desc: "Qon aylanishini qo'llab-quvvatlovchi elastik kompression shim." },
+            { name: "Termobelyo to'plami (Qishki)", cat: "Sport kiyimlari", price: 220000, oldPrice: 260000, badge: "-15%", rating: 4.8, icon: "fa-snowflake", desc: "Sovuq havoda tana haroratini saqlab, namlikni tashqariga chiqaradi." },
+            { name: "Sport paypoqlari (3 juftlik to'plam)", cat: "Sport kiyimlari", price: 45000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-socks", desc: "Qalin taglikli, terini shimadigan sifatli paxta paypoqlar." },
+            { name: "Sport kepkasi (Nafas oluvchi)", cat: "Sport kiyimlari", price: 55000, oldPrice: null, badge: null, rating: 4.6, icon: "fa-hat-cowboy", desc: "Yozda quyoshdan himoya qiluvchi yengil sport bosh kiyimi." },
+            { name: "Yomg'irpo'sh sport kurtkasi (Vitrovka)", cat: "Sport kiyimlari", price: 245000, oldPrice: null, badge: "Yangi", rating: 4.7, icon: "fa-vest", desc: "Shamol va yengil yomg'irdan himoya qiluvchi ixcham kurtka." },
+            { name: "Sport maykasi (Oversize, Zal uchun)", cat: "Sport kiyimlari", price: 85000, oldPrice: 105000, badge: "-19%", rating: 4.8, icon: "fa-shirt", desc: "Yelka va qo'l mashqlarida erkin harakatlanish uchun keng mayka." },
+            { name: "Butsa (Sun'iy maydon / Shipovka)", cat: "Sport kiyimlari", price: 320000, oldPrice: 380000, badge: "-16%", rating: 4.9, icon: "fa-shoe-prints", desc: "Gazon bilan yaxshi ilashish va to'pni aniq nazorat qilish uchun." },
+            { name: "Futzal oyoq kiyimi (Zal uchun)", cat: "Sport kiyimlari", price: 295000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-shoe-prints", desc: "Parket va rezina qoplamada iz qoldirmaydigan sirpanmas taglik." },
+
+            // --- 6. OZUQA VA AKSESSUARLAR (16 ta) ---
+            { name: "Whey Protein (1 kg) — Shokolad", cat: "Ozuqa va Aksessuarlar", price: 380000, oldPrice: 440000, badge: "Xit", rating: 4.9, icon: "fa-jar", desc: "Mushak massasini oshirish va tez tiklanish uchun yuqori oqsilli zardob." },
+            { name: "Whey Protein (2 kg) — Vanil", cat: "Ozuqa va Aksessuarlar", price: 690000, oldPrice: 780000, badge: "-12%", rating: 5.0, icon: "fa-jar", desc: "Iqtisodiy qadoq, bir porsiyada 24 g toza protein." },
+            { name: "Kreatin Monogidrat (300 g)", cat: "Ozuqa va Aksessuarlar", price: 165000, oldPrice: 195000, badge: "Xit", rating: 4.9, icon: "fa-bolt", desc: "Kuch va chidamlilikni sezilarli darajada oshiruvchi toza kreatin." },
+            { name: "BCAA 2:1:1 (300 g) — O'rmon mevalari", cat: "Ozuqa va Aksessuarlar", price: 195000, oldPrice: null, badge: "Yangi", rating: 4.8, icon: "fa-flask", desc: "Mashg'ulot paytida mushaklarni parchalanishdan saqlovchi aminokislotalar." },
+            { name: "Geyner (Mass Gainer, 3 kg)", cat: "Ozuqa va Aksessuarlar", price: 420000, oldPrice: 490000, badge: "-14%", rating: 4.8, icon: "fa-jar", desc: "Tez vazn olish va energiya to'ldirish uchun uglevod-oqsil majmuasi." },
+            { name: "L-Karnitin (Suyuq, 500 ml)", cat: "Ozuqa va Aksessuarlar", price: 155000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-fire", desc: "Yog'larni eritish va kardio samaradorligini oshirish uchun." },
+            { name: "Sheyker (700 ml, metall prujinali)", cat: "Ozuqa va Aksessuarlar", price: 45000, oldPrice: 60000, badge: "Xit", rating: 4.9, icon: "fa-bottle-water", desc: "Protein va BCAA ni qumoqlarsiz tez aralashtiradigan qulay sheyker." },
+            { name: "Suv idishi / Flyaga (1 litr, BPA-free)", cat: "Ozuqa va Aksessuarlar", price: 55000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-bottle-water", desc: "Sifatli plastik, oqib ketmaydigan qopqoq va vaqt belgilariga ega." },
+            { name: "Sport sumkasi (45 litr, poyabzal bo'limli)", cat: "Ozuqa va Aksessuarlar", price: 195000, oldPrice: 240000, badge: "-19%", rating: 4.9, icon: "fa-bag-shopping", desc: "Suv o'tkazmaydigan mato, krossovka va nam kiyimlar uchun alohida bo'lim." },
+            { name: "Sport ryukzagi (30 litr, Qora)", cat: "Ozuqa va Aksessuarlar", price: 175000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-briefcase", desc: "Zal va kundalik yurish uchun ergonomik orqa qismga ega ryukzak." },
+            { name: "Mikrofibra sport sochig'i (Tez quriydigan)", cat: "Ozuqa va Aksessuarlar", price: 50000, oldPrice: null, badge: null, rating: 4.7, icon: "fa-rug", desc: "Ixcham, namlikni yaxshi shimadi va tez quriydi." },
+            { name: "Tizzaband (Elastik bandaj, juftlik)", cat: "Ozuqa va Aksessuarlar", price: 75000, oldPrice: 95000, badge: "-21%", rating: 4.8, icon: "fa-bandage", desc: "Og'ir yuklamalarda tizza bo'g'imlarini jarohatdan asraydi." },
+            { name: "Bilakband (Tishli / Lyamka, juftlik)", cat: "Ozuqa va Aksessuarlar", price: 55000, oldPrice: null, badge: "Xit", rating: 4.9, icon: "fa-hand-fist", desc: "Turnik va shtanga tortishda kaftga tushadigan yukni kamaytiradi." },
+            { name: "Fitnes qo'lqoplari (Zal uchun)", cat: "Ozuqa va Aksessuarlar", price: 70000, oldPrice: 90000, badge: "-22%", rating: 4.7, icon: "fa-mitten", desc: "Kaftlarda qadoq paydo bo'lishining oldini oladi." },
+            { name: "Atletik belbog' (Teri, 10 sm)", cat: "Ozuqa va Aksessuarlar", price: 245000, oldPrice: 290000, badge: "-16%", rating: 4.9, icon: "fa-ribbon", desc: "Prisedaniye va stanavaya tyaga uchun belni mahkam ushlab turadi." },
+            { name: "Magneziya kukuni (Sport uchun, 100 g)", cat: "Ozuqa va Aksessuarlar", price: 40000, oldPrice: null, badge: null, rating: 4.8, icon: "fa-cube", desc: "Qo'l terlashini yo'qotib, turnik va grifni sirpanmay ushlashni ta'minlaydi." }
+        ];
+
+        // Assign IDs 1..100
+        const PRODUCTS = rawProducts.map((item, idx) => ({
+            id: idx + 1,
+            ...item
+        }));
+
+        // App State
+        let state = {
+            category: "Barchasi",
+            search: "",
+            sort: "default",
+            visibleCount: 24,
+            cart: [] // { id, qty }
+        };
+
+        const FREE_DELIVERY_THRESHOLD = 500000;
+        const DELIVERY_FEE = 30000;
+
+        // Helper: Format Uzbek Som
+        function formatSom(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        // Load cart from localStorage if available
+        try {
+            const savedCart = localStorage.getItem('prosport_cart');
+            if (savedCart) state.cart = JSON.parse(savedCart);
+        } catch (e) {}
+
+        function saveCart() {
+            try {
+                localStorage.setItem('prosport_cart', JSON.stringify(state.cart));
+            } catch (e) {}
+        }
+
+        // ============================================================
+        // 2. RENDER CATEGORIES
+        // ============================================================
+        function renderCategories() {
+            const container = document.getElementById('categoryFilters');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const count = cat === "Barchasi" 
+                    ? PRODUCTS.length 
+                    : PRODUCTS.filter(p => p.cat === cat).length;
+                const isActive = state.category === cat;
+                return `
+                    <button onclick="selectCategory('${cat}')"
+                        class="shrink-0 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 border ${
+                            isActive 
+                                ? 'bg-neon text-black border-neon shadow-lg' 
+                                : 'bg-[#161920] text-gray-300 border-white/10 hover:border-neon/60 hover:text-white'
+                        }">
+                        <span>${cat}</span>
+                        <span class="px-1.5 py-0.5 rounded-md text-[10px] ${
+                            isActive ? 'bg-black/15 text-black' : 'bg-white/10 text-gray-400'
+                        }">${count}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ============================================================
+        // 3. FILTER, SORT & RENDER PRODUCTS
+        // ============================================================
+        function getFilteredProducts() {
+            let list = [...PRODUCTS];
+
+            if (state.category !== "Barchasi") {
+                list = list.filter(p => p.cat === state.category);
+            }
+
+            if (state.search.trim() !== "") {
+                const q = state.search.toLowerCase().trim();
+                list = list.filter(p => 
+                    p.name.toLowerCase().includes(q) || 
+                    p.cat.toLowerCase().includes(q) ||
+                    p.desc.toLowerCase().includes(q)
+                );
+            }
+
+            if (state.sort === "price_asc") {
+                list.sort((a, b) => a.price - b.price);
+            } else if (state.sort === "price_desc") {
+                list.sort((a, b) => b.price - a.price);
+            } else if (state.sort === "rating") {
+                list.sort((a, b) => b.rating - a.rating);
+            }
+
+            return list;
+        }
+
+        function renderProducts() {
+            const filtered = getFilteredProducts();
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countText = document.getElementById('productCountText');
+            const paginationArea = document.getElementById('paginationArea');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const showAllBtn = document.getElementById('showAllBtn');
+
+            countText.textContent = `${filtered.length} ta mahsulot topildi`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                paginationArea.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            const toShow = filtered.slice(0, state.visibleCount);
+
+            grid.innerHTML = toShow.map(p => {
+                const style = CATEGORY_STYLE[p.cat] || CATEGORY_STYLE["Kuch mashqlari"];
+                const badgeColor = p.badge && p.badge.startsWith('-') 
+                    ? 'bg-orangeAccent text-white' 
+                    : p.badge === 'Xit' 
+                        ? 'bg-neon text-black' 
+                        : 'bg-sky-400 text-black';
+
+                return `
+                    <article class="glass rounded-2xl overflow-hidden flex flex-col group hover:border-neon/50 transition duration-200 hover:-translate-y-1">
+                        <!-- Card Visual Header -->
+                        <div onclick="openProductModal(${p.id})" class="cursor-pointer relative h-44 bg-gradient-to-br ${style.gradient} flex items-center justify-center border-b border-white/5 overflow-hidden">
+                            <div class="absolute inset-0 opacity-0 group-hover:opacity-100 transition duration-300" style="background: radial-gradient(circle at center, ${style.accent}22, transparent 70%);"></div>
+                            <i class="fa-solid ${p.icon} text-6xl transition duration-300 group-hover:scale-110" style="color: ${style.accent};"></i>
+                            
+                            ${p.badge ? `
+                                <span class="absolute top-3 left-3 ${badgeColor} text-[11px] font-extrabold px-2.5 py-1 rounded-lg uppercase tracking-wider shadow">
+                                    ${p.badge}
+                                </span>
+                            ` : ''}
+
+                            <span class="absolute top-3 right-3 bg-black/50 backdrop-blur-sm text-white text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+                                <i class="fa-solid fa-star text-yellow-400 text-[10px]"></i> ${p.rating.toFixed(1)}
+                            </span>
+                        </div>
+
+                        <!-- Card Body -->
+                        <div class="p-4 flex flex-col flex-1">
+                            <p class="text-[11px] font-semibold uppercase tracking-wider text-gray-400 mb-1">${p.cat}</p>
+                            <h3 onclick="openProductModal(${p.id})" class="cursor-pointer text-sm sm:text-base font-bold text-white leading-snug line-clamp-2 hover:text-neon transition mb-3">
+                                ${p.name}
+                            </h3>
+
+                            <div class="mt-auto flex items-end justify-between gap-2 pt-2 border-t border-white/5">
+                                <div>
+                                    ${p.oldPrice ? `<span class="block text-xs text-gray-500 line-through">${formatSom(p.oldPrice)}</span>` : '<span class="block h-4"></span>'}
+                                    <span class="text-base sm:text-lg font-extrabold text-neon">${formatSom(p.price)}</span>
+                                </div>
+                                <button onclick="addToCart(${p.id}, 1)" 
+                                    class="w-10 h-10 rounded-xl bg-white/10 hover:bg-neon text-white hover:text-black flex items-center justify-center transition duration-200 shrink-0" 
+                                    title="Savatchaga qo'shish">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Pagination controls
+            if (filtered.length > state.visibleCount) {
+                paginationArea.classList.remove('hidden');
+                const remaining = filtered.length - state.visibleCount;
+                loadMoreBtn.innerHTML = `<span>Yana yuklash (${Math.min(24, remaining)} ta)</span> <i class="fa-solid fa-chevron-down"></i>`;
+                showAllBtn.textContent = `Hammasini ko'rish (${filtered.length})`;
+            } else {
+                paginationArea.classList.add('hidden');
+            }
+        }
+
+        // Actions
+        function selectCategory(cat) {
+            state.category = cat;
+            state.visibleCount = 24;
+            renderCategories();
+            renderProducts();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function handleSearch(val) {
+            state.search = val;
+            state.visibleCount = 24;
+            document.getElementById('searchInputDesktop').value = val;
+            document.getElementById('searchInputMobile').value = val;
+            document.getElementById('clearSearchDesktop').classList.toggle('hidden', !val);
+            document.getElementById('clearSearchMobile').classList.toggle('hidden', !val);
+            renderProducts();
+        }
+
+        function clearSearch() {
+            handleSearch('');
+        }
+
+        function handleSort(val) {
+            state.sort = val;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            state.category = "Barchasi";
+            state.sort = "default";
+            document.getElementById('sortSelect').value = "default";
+            handleSearch('');
+            renderCategories();
+        }
+
+        function loadMore() {
+            state.visibleCount += 24;
+            renderProducts();
+        }
+
+        function showAllProducts() {
+            state.visibleCount = PRODUCTS.length;
+            renderProducts();
+        }
+
+        // ============================================================
+        // 4. PRODUCT DETAIL MODAL
+        // ============================================================
+        let modalQty = 1;
+        function openProductModal(id) {
+            const p = PRODUCTS.find(item => item.id === id);
+            if (!p) return;
+            modalQty = 1;
+            const style = CATEGORY_STYLE[p.cat] || CATEGORY_STYLE["Kuch mashqlari"];
+            const content = document.getElementById('productModalContent');
+
+            content.innerHTML = `
+                <div class="grid sm:grid-cols-2">
+                    <div class="h-60 sm:h-auto bg-gradient-to-br ${style.gradient} flex items-center justify-center relative p-8">
+                        <i class="fa-solid ${p.icon} text-8xl" style="color: ${style.accent};"></i>
+                        ${p.badge ? `<span class="absolute top-4 left-4 bg-neon text-black text-xs font-extrabold px-3 py-1 rounded-full">${p.badge}</span>` : ''}
+                    </div>
+                    <div class="p-6 sm:p-7 flex flex-col">
+                        <p class="text-xs font-bold uppercase tracking-wider text-neon mb-1">${p.cat}</p>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-white mb-2 leading-tight">${p.name}</h3>
+                        <div class="flex items-center gap-3 text-sm text-gray-400 mb-4">
+                            <span class="flex items-center gap-1 text-yellow-400 font-bold"><i class="fa-solid fa-star"></i> ${p.rating.toFixed(1)}</span>
+                            <span>•</span>
+                            <span class="text-emerald-400 font-semibold"><i class="fa-solid fa-check-circle"></i> Mavjud</span>
+                        </div>
+                        <p class="text-sm text-gray-300 leading-relaxed mb-5">${p.desc}</p>
+                        
+                        <div class="mb-5">
+                            ${p.oldPrice ? `<span class="text-sm text-gray-500 line-through mr-2">${formatSom(p.oldPrice)}</span>` : ''}
+                            <span class="text-2xl font-extrabold text-neon">${formatSom(p.price)}</span>
+                        </div>
+
+                        <div class="flex items-center gap-3 mt-auto">
+                            <div class="flex items-center bg-white/5 border border-white/10 rounded-xl">
+                                <button onclick="changeModalQty(-1)" class="w-10 h-11 text-white hover:text-neon font-bold">-</button>
+                                <span id="modalQtyDisplay" class="w-8 text-center font-bold text-white text-sm">1</span>
+                                <button onclick="changeModalQty(1)" class="w-10 h-11 text-white hover:text-neon font-bold">+</button>
+                            </div>
+                            <button onclick="addToCart(${p.id}, modalQty); closeProductModal();" 
+                                class="flex-1 bg-neon hover:bg-neonHover text-black font-extrabold py-3 px-4 rounded-xl text-sm neon-glow transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i>
+                                <span>Savatga qo'shish</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function changeModalQty(delta) {
+            modalQty = Math.max(1, modalQty + delta);
+            document.getElementById('modalQtyDisplay').textContent = modalQty;
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        // ============================================================
+        // 5. SHOPPING CART & CHECKOUT
+        // ============================================================
+        function addToCart(id, qty = 1) {
+            const existing = state.cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += qty;
+            } else {
+                state.cart.push({ id, qty });
+            }
+            saveCart();
+            updateCartUI();
+            const prod = PRODUCTS.find(p => p.id === id);
+            showToast(`"${prod.name}" savatchaga qo'shildi`);
+        }
+
+        function updateCartQty(id, delta) {
+            const item = state.cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                state.cart = state.cart.filter(i => i.id !== id);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeFromCart(id) {
+            state.cart = state.cart.filter(i => i.id !== id);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalItems = state.cart.reduce((sum, i) => sum + i.qty, 0);
+            document.getElementById('cartBadge').textContent = totalItems;
+            document.getElementById('drawerItemCount').textContent = `${totalItems} ta`;
+
+            const container = document.getElementById('cartItemsContainer');
+            const subtotal = state.cart.reduce((sum, item) => {
+                const p = PRODUCTS.find(prod => prod.id === item.id);
+                return sum + (p ? p.price * item.qty : 0);
+            }, 0);
+
+            const isFreeDelivery = subtotal >= FREE_DELIVERY_THRESHOLD || subtotal === 0;
+            const delivery = subtotal === 0 ? 0 : (isFreeDelivery ? 0 : DELIVERY_FEE);
+            const total = subtotal + delivery;
+
+            // Free delivery bar
+            const pct = Math.min(100, Math.round((subtotal / FREE_DELIVERY_THRESHOLD) * 100));
+            document.getElementById('freeDeliveryBar').style.width = `${pct}%`;
+            const freeText = document.getElementById('freeDeliveryText');
+            if (subtotal >= FREE_DELIVERY_THRESHOLD) {
+                freeText.innerHTML = `<i class="fa-solid fa-check text-neon mr-1"></i> Tabriklaymiz! Sizga <strong class="text-neon">BEPUL yetkazib berish</strong> mavjud.`;
+            } else {
+                const left = FREE_DELIVERY_THRESHOLD - subtotal;
+                freeText.innerHTML = `Bepul yetkazib berish uchun yana <strong class="text-white">${formatSom(left)}</strong> qo'shing.`;
+            }
+
+            document.getElementById('cartSubtotal').textContent = formatSom(subtotal);
+            document.getElementById('cartDelivery').textContent = subtotal === 0 ? "0 so'm" : (isFreeDelivery ? "BEPUL" : formatSom(DELIVERY_FEE));
+            document.getElementById('cartTotal').textContent = formatSom(total);
+            document.getElementById('proceedCheckoutBtn').disabled = state.cart.length === 0;
+
+            if (state.cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-16">
+                        <i class="fa-solid fa-cart-shopping text-5xl text-gray-700 mb-4"></i>
+                        <p class="text-white font-bold mb-1">Savatchangiz bo'sh</p>
+                        <p class="text-xs text-gray-400">Mahsulot tanlab savatchaga qo'shing</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = state.cart.map(item => {
+                const p = PRODUCTS.find(prod => prod.id === item.id);
+                if (!p) return '';
+                const style = CATEGORY_STYLE[p.cat] || CATEGORY_STYLE["Kuch mashqlari"];
+                return `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-[#161920] border border-white/5">
+                        <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${style.gradient} flex items-center justify-center shrink-0">
+                            <i class="fa-solid ${p.icon} text-xl" style="color: ${style.accent};"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-bold text-white truncate">${p.name}</h4>
+                            <p class="text-xs font-extrabold text-neon mt-0.5">${formatSom(p.price)}</p>
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateCartQty(${p.id}, -1)" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">-</button>
+                                <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
+                                <button onclick="updateCartQty(${p.id}, 1)" class="w-6 h-6 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-bold">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeFromCart(${p.id})" class="text-gray-500 hover:text-red-400 p-2 transition" title="O'chirish">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function openCart() {
+            toggleCheckoutView(false);
+            updateCartUI();
+            document.getElementById('cartDrawerOverlay').classList.remove('hidden');
+            const drawer = document.getElementById('cartDrawer');
+            drawer.classList.remove('hidden');
+            drawer.classList.add('drawer-enter');
+        }
+
+        function closeCart() {
+            document.getElementById('cartDrawerOverlay').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.add('hidden');
+        }
+
+        function toggleCheckoutView(showCheckout) {
+            document.getElementById('cartItemsContainer').classList.toggle('hidden', showCheckout);
+            document.getElementById('cartFooter').classList.toggle('hidden', showCheckout);
+            document.getElementById('checkoutForm').classList.toggle('hidden', !showCheckout);
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const payment = document.querySelector('input[name="paymentType"]:checked').value;
+            const total = document.getElementById('cartTotal').textContent;
+
+            // Reset cart
+            state.cart = [];
+            saveCart();
+            updateCartUI();
+            closeCart();
+
+            document.getElementById('orderSuccessText').innerHTML = 
+                `Hurmatli <strong class="text-white">${name}</strong>! Buyurtmangiz muvaffaqiyatli rasmiylashtirildi.<br><br>
+                Summa: <strong class="text-neon">${total}</strong> (${payment})<br>
+                Operatorimiz tez orada <strong class="text-white">${phone}</strong> raqamiga bog'lanadi.`;
+            document.getElementById('orderSuccessModal').classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('orderSuccessModal').classList.add('hidden');
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Close modals on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeProductModal();
+                closeCart();
+                closeSuccessModal();
+            }
+        });
+
+        // Close product modal when clicking outside
+        document.getElementById('productModal').addEventListener('click', (e) => {
+            if (e.target.id === 'productModal') closeProductModal();
+        });
+
+        // Initial Render
+        renderCategories();
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
